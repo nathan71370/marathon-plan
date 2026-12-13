@@ -1,0 +1,15 @@
+{
+  "lapDTOs": [
+    {"distance": 1000.0, "duration": 355.0, "averageHR": 142},
+    {"distance": 1000.0, "duration": 352.0, "averageHR": 145},
+    {"distance": 1000.0, "duration": 350.0, "averageHR": 147},
+    {"distance": 1000.0, "duration": 356.0, "averageHR": 146},
+    {"distance": 1000.0, "duration": 358.0, "averageHR": 149},
+    {"distance": 1000.0, "duration": 362.0, "averageHR": 151},
+    {"distance": 1000.0, "duration": 360.0, "averageHR": 152},
+    {"distance": 1000.0, "duration": 365.0, "averageHR": 154},
+    {"distance": 1000.0, "duration": 368.0, "averageHR": 156},
+    {"distance": 1000.0, "duration": 370.0, "averageHR": 158},
+    {"distance": 500.0, "duration": 184.0, "averageHR": 160}
+  ]
+}

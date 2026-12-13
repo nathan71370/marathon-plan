@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#000"/>
+  <!-- the route: start dot, two bends, up to the finish -->
+  <path d="M132 392h168a62 62 0 0 0 0-124h-88a62 62 0 0 1 0-124h96" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="132" cy="392" r="40" fill="#fff"/>
+  <!-- the finish, stuck on like a label -->
+  <g transform="translate(352 144) rotate(-7)"><rect x="-48" y="-48" width="96" height="96" rx="24" fill="#f5b921"/></g>
+</svg>

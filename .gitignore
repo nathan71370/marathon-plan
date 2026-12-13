@@ -1,0 +1,15 @@
+.DS_Store
+.superpowers/
+.claude/
+.env
+.env.local
+data/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+.svelte-kit/
+docs/superpowers

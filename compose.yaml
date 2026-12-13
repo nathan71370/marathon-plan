@@ -1,0 +1,31 @@
+# Marathon Plan, the simple way: one container, the prebuilt image, port 8000.
+#
+#   docker compose up -d      then http://localhost:8000
+#
+# Settings go in a .env file next to this one (template: .env.example). All of them are optional.
+# Serve it over https (behind a proxy) as soon as it leaves your local network: see compose.traefik.yaml.
+services:
+  marathon:
+    image: ghcr.io/nathan71370/marathon:latest
+    container_name: marathon
+    restart: unless-stopped
+    ports:
+      - "${MARATHON_PORT:-8000}:8000"
+    environment:
+      # Token typed once per device to open the app. Empty: no sign-in, anyone who reaches the port gets in.
+      MARATHON_AUTH_TOKEN: "${MARATHON_AUTH_TOKEN:-}"
+      # Encrypts the Garmin login and the AI key at rest. Empty: created on first start and kept in the volume.
+      # Never change it afterwards: both would have to be typed again.
+      MARATHON_ENCRYPTION_KEY: "${MARATHON_ENCRYPTION_KEY:-}"
+      # Token of the calendar feed address. Empty: created on first start and kept in the volume.
+      MARATHON_ICS_TOKEN: "${MARATHON_ICS_TOKEN:-}"
+      # Contact given to the push services for notifications (mailto: or https: address).
+      MARATHON_VAPID_SUBJECT: "${MARATHON_VAPID_SUBJECT:-mailto:admin@example.com}"
+      # The runner's time zone: decides which day a run belongs to.
+      MARATHON_TZ: "${TZ:-Europe/Paris}"
+      TZ: "${TZ:-Europe/Paris}"
+    volumes:
+      - marathon-data:/data
+
+volumes:
+  marathon-data:

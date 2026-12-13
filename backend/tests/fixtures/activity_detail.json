@@ -1,0 +1,23 @@
+{
+  "activityId": 987654321,
+  "activityName": "Lyon Running",
+  "summaryDTO": {
+    "startTimeGMT": "2026-04-17T07:00:00.0",
+    "distance": 10500.0,
+    "duration": 3780.0,
+    "averageSpeed": 2.7778,
+    "averageHR": 148,
+    "maxHR": 172,
+    "averageRunCadence": 174.0,
+    "averageStrideLength": 1.24,
+    "avgGroundContactTime": 248.0,
+    "avgVerticalOscillation": 78.0,
+    "avgVerticalRatio": 6.3,
+    "averagePower": 285,
+    "calories": 640,
+    "elevationGain": 45.0,
+    "trainingEffect": 3.4,
+    "anaerobicTrainingEffect": 0.5
+  },
+  "activityTypeDTO": {"typeKey": "running"}
+}

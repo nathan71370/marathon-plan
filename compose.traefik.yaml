@@ -1,0 +1,42 @@
+# Marathon Plan behind Traefik: no published port, Traefik routes the host name to the container.
+#
+#   MARATHON_HOST=marathon.example.com docker compose -f compose.traefik.yaml up -d
+#
+# Settings (in a .env file next to this one, or in the environment):
+#   MARATHON_HOST        required, the host name served
+#   TRAEFIK_NETWORK      Traefik's external Docker network (default: traefik)
+#   TRAEFIK_ENTRYPOINT   https entry point (default: websecure)
+# The other settings are those of compose.yaml (template: .env.example).
+services:
+  marathon:
+    image: ghcr.io/nathan71370/marathon:latest
+    container_name: marathon
+    restart: unless-stopped
+    environment:
+      MARATHON_AUTH_TOKEN: "${MARATHON_AUTH_TOKEN:-}"
+      MARATHON_ENCRYPTION_KEY: "${MARATHON_ENCRYPTION_KEY:-}"
+      MARATHON_ICS_TOKEN: "${MARATHON_ICS_TOKEN:-}"
+      MARATHON_VAPID_SUBJECT: "${MARATHON_VAPID_SUBJECT:-mailto:admin@example.com}"
+      MARATHON_TZ: "${TZ:-Europe/Paris}"
+      TZ: "${TZ:-Europe/Paris}"
+    volumes:
+      - marathon-data:/data
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=${TRAEFIK_NETWORK:-traefik}"
+      - "traefik.http.routers.marathon.rule=Host(`${MARATHON_HOST:?Set MARATHON_HOST, the host name of Marathon Plan}`)"
+      - "traefik.http.routers.marathon.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}"
+      - "traefik.http.routers.marathon.tls=true"
+      # If your Traefik gets its certificates from a resolver (Let's Encrypt…), uncomment and name it:
+      # - "traefik.http.routers.marathon.tls.certresolver=letsencrypt"
+      - "traefik.http.services.marathon.loadbalancer.server.port=8000"
+
+volumes:
+  marathon-data:
+
+networks:
+  traefik:
+    external: true
+    name: "${TRAEFIK_NETWORK:-traefik}"
