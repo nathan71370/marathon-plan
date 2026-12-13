@@ -14,6 +14,9 @@ updates:
     ignore:
       - dependency-name: "@types/node"
         update-types: [version-update:semver-major]
+      # SvelteKit and svelte-check accept TypeScript 6 or 7.1+, not 7.0.
+      - dependency-name: typescript
+        versions: ["7.0.x"]
     groups:
       minor-and-patch:
         update-types: [minor, patch]
