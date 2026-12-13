@@ -1,6 +1,6 @@
 // Inkrr's two header buttons, bound to plain <button> elements through Svelte
 // actions (Inkrr's own components are React).
-import { bindLangToggle, bindThemeToggle, createTheme, type Lang } from "@azrodorza/inkrr";
+import { bindDateField, bindLangToggle, bindThemeToggle, createTheme, type DateFieldOptions, type Lang } from "@azrodorza/inkrr";
 import { langStore } from "#lib/i18n/index.ts";
 
 export const theme = createTheme("marathon");
@@ -22,5 +22,14 @@ export function themeToggle(node: HTMLElement, lang: Lang) {
     destroy() {
       stop();
     },
+  };
+}
+
+/** `<span use:dateField={{ value, lang, min, onChange }}></span>`: the date field, day first, with the Inkrr calendar. */
+export function dateField(node: HTMLElement, options: DateFieldOptions) {
+  const bound = bindDateField(node, options);
+  return {
+    update(next: DateFieldOptions) { bound.update(next); },
+    destroy() { bound.destroy(); },
   };
 }

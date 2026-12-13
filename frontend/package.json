@@ -25,7 +25,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@azrodorza/inkrr": "^0.4.4",
+    "@azrodorza/inkrr": "^0.5.0",
     "@lucide/svelte": "^1.91.0"
   }
 }

@@ -4,6 +4,7 @@
   import { Download } from "@lucide/svelte";
   import { ApiError, api, errorCode } from "#lib/api.ts";
   import { errText, fmt, lang, t } from "#lib/i18n/index.ts";
+  import { dateField } from "#lib/inkrr.ts";
   import { planStore } from "#lib/stores/plan.ts";
   import { todayStore } from "#lib/stores/today.ts";
   import { toast } from "#lib/stores/toast.ts";
@@ -193,7 +194,7 @@
       </label>
       <label>
         <span>{$t.wizard.race.date}</span>
-        <input class="field" type="date" min={earliest} aria-invalid={!!errors.raceDate} bind:value={form.raceDate} />
+        <span class="date-field" use:dateField={{ value: form.raceDate, lang: $lang, min: earliest, onChange: (iso) => (form.raceDate = iso) }}><input class="field" type="text" /></span>
         {#if errors.raceDate}<span class="field-error">{errorText("raceDate")}</span>
         {:else}<span class="hint">{$t.wizard.race.dateHelp($fmt.date(earliest, "full"))}</span>{/if}
       </label>
