@@ -13,6 +13,8 @@ class Split(BaseModel):
     km: int
     pace_s_per_km: int
     avg_hr: int | None = None
+    # length of the lap; absent on runs imported before it was kept
+    duration_s: int | None = None
 
 
 class Verdict(BaseModel):

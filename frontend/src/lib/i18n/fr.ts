@@ -196,6 +196,22 @@ export const fr = {
     loadError: "Impossible de charger le programme.",
     splits: "Temps de passage",
   },
+  estimate: {
+    title: "Chrono estimé",
+    goal: (time: string) => `objectif ${time}`,
+    under: (gap: string) => `${gap} sous l'objectif`,
+    over: (gap: string) => `${gap} au-dessus de l'objectif`,
+    onGoal: "Pile sur l'objectif",
+    faster: (gap: string) => `${gap} de gagné en une semaine`,
+    slower: (gap: string) => `${gap} de perdu en une semaine`,
+    steady: "Stable depuis une semaine",
+    gap: (min: number, s: number) => (min ? (s ? `${min} min ${s} s` : `${min} min`) : `${s} s`),
+    chart: "Chrono estimé, semaine après semaine",
+    basis: (n: number, weeks: number) =>
+      `D'après ${n === 1 ? "ta dernière séance clé" : `tes ${n} dernières séances clés`} des ${weeks} dernières semaines (seuil, allure course) : l'allure tenue rapportée à ta fréquence cardiaque. Un ordre de grandeur, pas une promesse.`,
+    none: (weeks: number) =>
+      `Pas encore de séance clé (seuil, allure course) avec fréquence cardiaque sur les ${weeks} dernières semaines.`,
+  },
   splits: {
     title: "Temps de passage",
     lead: (time: string, pace: string) => `Objectif ${time}, à allure régulière : ${pace}`,

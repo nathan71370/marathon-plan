@@ -89,6 +89,7 @@ def _parse_splits(splits_raw: dict) -> list[Split]:
             km=i,
             pace_s_per_km=_pace_s_per_km(dist, dur),
             avg_hr=_int_or_none(lap.get("averageHR")),
+            duration_s=round(dur) if dur > 0 else None,
         ))
     return out
 

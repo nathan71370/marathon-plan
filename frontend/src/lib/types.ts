@@ -140,7 +140,23 @@ export type Split = {
   km: number;
   pace_s_per_km: number;
   avg_hr: number | null;
+  duration_s?: number | null;
 };
+
+export type RaceEstimate =
+  | { available: false }
+  | {
+      available: true;
+      distance_km: number;
+      goal_s: number | null;
+      /** null: no key session with a heart rate in the window. */
+      estimate_s: number | null;
+      sessions: number;
+      /** The estimate as it was a week ago. */
+      previous_s: number | null;
+      window_days: number;
+      weeks: { week_number: number; estimate_s: number | null }[];
+    };
 
 export type VerdictLabel = "propre" | "à surveiller" | "notable";
 

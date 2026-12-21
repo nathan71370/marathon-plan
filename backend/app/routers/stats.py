@@ -1,9 +1,14 @@
 """Routes: /api/stats/*."""
 from __future__ import annotations
 
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
 from fastapi import APIRouter, Query
 
+from app.services import estimate
 from app.services import stats as svc
+from app.settings import settings
 
 router = APIRouter(prefix="/api/stats", tags=["stats"])
 
@@ -21,3 +26,9 @@ async def get_trends() -> dict:
 @router.get("/by-phase")
 async def get_by_phase() -> list[dict]:
     return list(await svc.by_phase())
+
+
+@router.get("/race-estimate")
+async def get_race_estimate() -> dict:
+    """The race time the recent key sessions point to, now and week by week."""
+    return await estimate.race_estimate(datetime.now(ZoneInfo(settings.tz)).date())

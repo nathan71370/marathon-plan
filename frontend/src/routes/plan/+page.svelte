@@ -8,15 +8,21 @@
   import { todayIso } from "#lib/utils/format.ts";
   import { raceGoal } from "#lib/splits.ts";
   import Countdown from "#lib/components/Countdown.svelte";
+  import RaceEstimateCard from "#lib/components/RaceEstimateCard.svelte";
   import RecalcSheet from "#lib/components/RecalcSheet.svelte";
   import TopBar from "#lib/components/TopBar.svelte";
-  import type { SyncStatus, Week } from "#lib/types.ts";
+  import type { RaceEstimate, SyncStatus, Week } from "#lib/types.ts";
 
   $: data = $planStore.data;
   $: proposal = $proposalStore.proposal;
 
   let syncStatus: SyncStatus | null = null;
   let recalcOpen = false;
+  let estimate: RaceEstimate | null = null;
+
+  async function loadEstimate() {
+    try { estimate = await api.getRaceEstimate(); } catch { /* the card is optional */ }
+  }
 
   async function loadSyncStatus() {
     try { syncStatus = await api.getSyncStatus(); } catch { /* the hint is optional */ }
@@ -24,6 +30,7 @@
 
   onMount(() => {
     loadSyncStatus();
+    loadEstimate();
     // Shows a pending or ready proposal again when the page is reopened.
     proposalStore.load();
   });
@@ -87,6 +94,10 @@
         {/if}
       </div>
     </section>
+
+    {#if estimate?.available}
+      <RaceEstimateCard {estimate} />
+    {/if}
 
     <!-- Only once something has been sent: a plan never sent has nothing to send "again". -->
     {#if syncStatus && syncStatus.last_sync_at && syncStatus.out_of_sync > 0}

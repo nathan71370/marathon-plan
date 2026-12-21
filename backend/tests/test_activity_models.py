@@ -4,7 +4,7 @@ from app.models.activity import Activity, Split, Verdict
 
 def test_split_roundtrip():
     s = Split(km=1, pace_s_per_km=350, avg_hr=142)
-    assert s.model_dump() == {"km": 1, "pace_s_per_km": 350, "avg_hr": 142}
+    assert s.model_dump() == {"km": 1, "pace_s_per_km": 350, "avg_hr": 142, "duration_s": None}
 
 
 def test_verdict_severity_clamped():

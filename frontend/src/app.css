@@ -291,3 +291,6 @@ details.advanced[open] > summary { margin-bottom: 12px; }
   .band[data-step='5'] .band-row { height: 9mm; }
   .band[data-step='5'] .band-row b { font-size: 12pt; }
 }
+
+/* ---- estimated race time ---- */
+.estimate-lines { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }

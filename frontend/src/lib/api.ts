@@ -4,7 +4,7 @@ import type {
   GarminAuthState, GarminAuthStateResponse, SyncStatus, PushedWorkoutResp,
   HealthResponse,
   Activity, PullSummary,
-  MorningRecapConfig, WeeklyStat, StatsTrends, PhaseLoad,
+  MorningRecapConfig, WeeklyStat, StatsTrends, PhaseLoad, RaceEstimate,
   Physiology, PushTestResponse, RebucketSummary,
   ReconcileSummary, AiSettings, AiSettingsUpdate, Proposal,
   PlanRequest, PlanDefaults, PlanDraft, PlanCreated,
@@ -171,6 +171,8 @@ export const api = {
   // ── Phase 5 · Stats ─────────────────────────────────────────────────
   getStatsWeekly: (weeks = 8) =>
     req<WeeklyStat[]>(`/stats/weekly?weeks=${weeks}`),
+  getRaceEstimate: () =>
+    req<RaceEstimate>("/stats/race-estimate"),
   getStatsTrends: () =>
     req<StatsTrends>("/stats/trends"),
   getStatsByPhase: () =>

@@ -197,6 +197,22 @@ export const en: Dict = {
     loadError: "Could not load the plan.",
     splits: "Split times",
   },
+  estimate: {
+    title: "Estimated time",
+    goal: (time) => `goal ${time}`,
+    under: (gap) => `${gap} under the goal`,
+    over: (gap) => `${gap} over the goal`,
+    onGoal: "Right on the goal",
+    faster: (gap) => `${gap} gained in a week`,
+    slower: (gap) => `${gap} lost in a week`,
+    steady: "Steady for a week",
+    gap: (min, s) => (min ? (s ? `${min} min ${s} s` : `${min} min`) : `${s} s`),
+    chart: "Estimated time, week after week",
+    basis: (n, weeks) =>
+      `From ${n === 1 ? "your last key session" : `your last ${n} key sessions`} of the past ${weeks} weeks (threshold, race pace): the pace you held against your heart rate. A rough figure, not a promise.`,
+    none: (weeks) =>
+      `No key session (threshold, race pace) with a heart rate in the past ${weeks} weeks yet.`,
+  },
   splits: {
     title: "Split times",
     lead: (time, pace) => `Goal ${time}, at an even pace: ${pace}`,
