@@ -1,11 +1,12 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { ChevronRight, Sparkles } from "@lucide/svelte";
+  import { ChevronRight, Sparkles, Timer } from "@lucide/svelte";
   import { api } from "#lib/api.ts";
   import { NO_PLAN, planStore } from "#lib/stores/plan.ts";
   import { proposalStore } from "#lib/stores/proposal.ts";
   import { fmt, t } from "#lib/i18n/index.ts";
   import { todayIso } from "#lib/utils/format.ts";
+  import { raceGoal } from "#lib/splits.ts";
   import Countdown from "#lib/components/Countdown.svelte";
   import RecalcSheet from "#lib/components/RecalcSheet.svelte";
   import TopBar from "#lib/components/TopBar.svelte";
@@ -70,6 +71,9 @@
           ].filter(Boolean).join(" · ")}
         </p>
       </div>
+      {#if raceGoal(data)}
+        <div><a class="btn btn-quiet btn-sm" href="/plan/splits"><Timer size={15} /> {$t.plan.splits}</a></div>
+      {/if}
       <div class="stack-sm">
         <div class="split">
           <span class="eyebrow">{$t.plan.progress}</span>

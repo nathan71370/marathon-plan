@@ -23,6 +23,7 @@ A self-hosted training app for runners with a Garmin watch: it builds the plan f
 - **Today**: the session of the day with its steps (warm-up, repeats, targets), the week so far and the days left before the race.
 - **On your watch**: sessions are sent to Garmin Connect as structured workouts, on their date. Also a calendar feed (ICS) and a FIT file per session.
 - **Every run reviewed**: runs are pulled from Garmin every 15 minutes and matched with the plan. Pace against the target, time in heart-rate zones, cardiac drift, cadence, and a verdict from plain rules.
+- **Race-day split times**: for the goal of the race, the time at every kilometre or every 5 km, shown full screen or printed as a wristband to cut out.
 - **Recalculated by an AI coach**: with your own API key, the coach reads the sessions you really ran and proposes changes to the sessions to come. Nothing changes until you review and apply the proposal, and an applied proposal can be undone.
 - **Installable**: a web app you add to the home screen, with a morning notification of the day's session. French and English, light and dark, built with [Inkrr](https://github.com/nathan71370/inkrr).
 

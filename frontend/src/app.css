@@ -250,3 +250,44 @@ details.advanced[open] > summary { margin-bottom: 12px; }
   .top-compact { flex-wrap: nowrap; gap: 10px; }
   .top-compact h1 { flex: 1; min-width: 0; font-size: 21px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
+
+/* ---- split times ---- */
+.splits-page { max-width: 560px; }
+.splits-page .lead { margin-top: 0; }
+.split-strong th, .split-strong td { font-weight: 700; }
+
+/* The full-screen board: every row visible at once, no scrolling. */
+.board { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 8px; padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); background: var(--paper); color: var(--ink); }
+.board-head { display: flex; align-items: center; gap: 12px; min-height: 40px; }
+.board-goal { font: 800 26px/1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.board-pace { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.board-close { margin-left: auto; color: inherit; cursor: pointer; }
+.board-grid { display: grid; grid-auto-flow: column; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--per), minmax(0, 1fr)); column-gap: 0.9em; min-height: 0; line-height: 1; font-variant-numeric: tabular-nums; }
+.board-row { display: flex; align-items: center; justify-content: space-between; gap: 0.4em; min-width: 0; padding: 0 0.25em; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.board-row span { color: var(--muted); font-weight: 600; }
+.board-row b { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; }
+.board-row[data-kind='half'] span, .board-row[data-kind='finish'] span { font-size: 0.62em; color: var(--ink); }
+.board-row[data-kind='finish'] { border-bottom-color: var(--ink); }
+
+/* The wristband: a strip to cut out, only seen by the printer. */
+.band { display: none; }
+@media print {
+  @page { margin: 10mm; }
+  html, body, #app { height: auto !important; background: #fff !important; }
+  .shell { display: block; height: auto; }
+  .main { overflow: visible; padding: 0; }
+  .nav, .top, .toast, .no-print, .board { display: none !important; }
+  .band { display: block; width: 32mm; border: 0.3mm dashed #000; color: #000; background: #fff; font: 600 8pt/1 var(--body); font-variant-numeric: tabular-nums; break-inside: avoid; }
+  .band-head { display: grid; gap: 1mm; padding: 2mm 2mm 1.6mm; border-bottom: 0.4mm solid #000; text-align: center; }
+  .band-head b { font: 800 8pt/1.1 var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .band-head span { font-size: 7pt; }
+  .band-row { display: flex; align-items: center; justify-content: space-between; height: 5.2mm; padding: 0 2.2mm; border-top: 0.15mm solid #999; }
+  .band-row:first-of-type { border-top: 0; }
+  .band-row b { font-weight: 800; font-size: 9pt; }
+  .band-row[data-kind='half'], .band-row[data-kind='finish'] { border-top: 0.4mm solid #000; }
+  .band-row[data-kind='half'] + .band-row { border-top: 0.4mm solid #000; }
+  .band-row[data-kind='half'] span, .band-row[data-kind='finish'] span { font-size: 6.5pt; text-transform: uppercase; }
+  .band[data-step='5'] { width: 36mm; }
+  .band[data-step='5'] .band-row { height: 9mm; }
+  .band[data-step='5'] .band-row b { font-size: 12pt; }
+}
