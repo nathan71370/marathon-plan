@@ -8,8 +8,14 @@ export const HALF_KM = 21.0975;
 /** Official distances a rounded figure ("42.2 km") stands for. */
 const OFFICIAL = [MARATHON_KM, HALF_KM];
 
-export type SplitKind = "km" | "half" | "finish";
-export type Split = { km: number; seconds: number; kind: SplitKind };
+export type SplitKind = "km" | "half" | "finish" | "fuel";
+/** `fuel` marks a row where something is taken; a "fuel" row exists only for that. */
+export type Split = { km: number; seconds: number; kind: SplitKind; fuel?: true };
+
+/** A fuelling rhythm: "a gel every 40 min" or "every 7 km". */
+export type Fuel = { every: number; unit: "min" | "km" };
+export const FUEL_DEFAULT: Record<Fuel["unit"], number> = { min: 40, km: 7 };
+export const FUEL_RANGE: Record<Fuel["unit"], [number, number]> = { min: [10, 120], km: [2, 30] };
 
 /** Seconds of a race time as stored or typed: "3:45:00", "3h45", "3h45:30", "45:30". */
 export function parseRaceTime(text: string | null | undefined): number | null {
@@ -82,6 +88,34 @@ export function splits(distanceKm: number, seconds: number, step: number): Split
   rows.sort((a, b) => a.km - b.km);
   rows.push({ km: distanceKm, seconds, kind: "finish" });
   return rows;
+}
+
+/** A typed rhythm kept within sensible bounds; `null` when it is not a number. */
+export function cleanFuel(every: unknown, unit: unknown): Fuel | null {
+  if (unit !== "min" && unit !== "km") return null;
+  const n = Math.round(Number(every));
+  const [min, max] = FUEL_RANGE[unit];
+  return Number.isFinite(n) && n >= min && n <= max ? { every: n, unit } : null;
+}
+
+/**
+ * The split rows with the fuelling points of a rhythm: a point that falls on
+ * a row marks it, the others get a row of their own. Nothing is taken on the
+ * finish line.
+ */
+export function withFuel(rows: Split[], distanceKm: number, seconds: number, fuel: Fuel | null): Split[] {
+  if (!fuel || !(fuel.every > 0) || !(distanceKm > 0) || !(seconds > 0)) return rows;
+  const pace = seconds / distanceKm;
+  const stepKm = fuel.unit === "km" ? fuel.every : (fuel.every * 60) / pace;
+  const out = rows.map((r) => ({ ...r }));
+  for (let i = 1; i * stepKm < distanceKm - 0.05; i++) {
+    const km = i * stepKm;
+    // Shown with one decimal: closer than that is the same mark.
+    const same = out.find((r) => r.kind !== "finish" && Math.abs(r.km - km) < 0.05);
+    if (same) same.fuel = true;
+    else out.push({ km, seconds: km * pace, kind: "fuel", fuel: true });
+  }
+  return out.sort((a, b) => a.km - b.km);
 }
 
 /**

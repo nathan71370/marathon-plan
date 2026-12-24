@@ -255,6 +255,8 @@ details.advanced[open] > summary { margin-bottom: 12px; }
 .splits-page { max-width: 560px; }
 .splits-page .lead { margin-top: 0; }
 .split-strong th, .split-strong td { font-weight: 700; }
+.split-fuel th .tag { margin-left: 6px; vertical-align: 1px; }
+.fuel-every { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
 /* The full-screen board: every row visible at once, no scrolling. */
 .board { position: fixed; inset: 0; z-index: 60; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 8px; padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); background: var(--paper); color: var(--ink); }
@@ -268,6 +270,8 @@ details.advanced[open] > summary { margin-bottom: 12px; }
 .board-row b { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; }
 .board-row[data-kind='half'] span, .board-row[data-kind='finish'] span { font-size: 0.62em; color: var(--ink); }
 .board-row[data-kind='finish'] { border-bottom-color: var(--ink); }
+.board-row i { margin-right: 0.3em; font-style: normal; font-size: 0.6em; vertical-align: 0.25em; color: var(--ink); }
+.board-row[data-fuel] span { color: var(--ink); }
 
 /* The wristband: a strip to cut out, only seen by the printer. */
 .band { display: none; }
@@ -287,6 +291,8 @@ details.advanced[open] > summary { margin-bottom: 12px; }
   .band-row[data-kind='half'], .band-row[data-kind='finish'] { border-top: 0.4mm solid #000; }
   .band-row[data-kind='half'] + .band-row { border-top: 0.4mm solid #000; }
   .band-row[data-kind='half'] span, .band-row[data-kind='finish'] span { font-size: 6.5pt; text-transform: uppercase; }
+  .band-row i { margin-right: 0.8mm; font-style: normal; font-size: 6pt; vertical-align: 0.3mm; }
+  .band-row[data-fuel] span { font-weight: 800; }
   .band[data-step='5'] { width: 36mm; }
   .band[data-step='5'] .band-row { height: 9mm; }
   .band[data-step='5'] .band-row b { font-size: 12pt; }
