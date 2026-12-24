@@ -23,6 +23,7 @@ KIND_LABELS = {
     "race_specific": "Spécifique course",
     "footing_souple": "Footing souple",
     "race": "Course",
+    "tuneup_race": "Course de préparation",
 }
 
 

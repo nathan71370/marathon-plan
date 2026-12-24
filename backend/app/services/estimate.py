@@ -9,6 +9,10 @@ rate. The heart rate says which share of the runner's VMA that speed was
 (same zone model as the plan generator), hence a VMA, hence a race time over
 the plan's distance. The estimate of a day is the mean of the last few key
 sessions of the six weeks before it.
+
+A tune-up race with a result re-anchors it: a race run flat out says more
+than a heart rate. The sessions before the race stop counting, and the race
+weighs as much as two sessions.
 """
 from __future__ import annotations
 
@@ -25,7 +29,8 @@ MAX_SESSIONS = 4
 MIN_EFFORT_S = 600          # ten minutes above easy effort
 MIN_LAP_S = 180             # shorter laps: the heart rate has not settled
 EFFORT_HR = 0.75            # share of HR max where easy running ends (top of Z2)
-SKIPPED_KINDS = ("intervals", "footing_souple", "rest")
+SKIPPED_KINDS = ("intervals", "footing_souple", "rest", "tuneup_race")
+RACE_WEIGHT = 2
 _OFFICIAL_KM = (42.195, 21.0975)
 
 # Share of HR max → share of VMA, through the middle of the plan's zones.
@@ -114,14 +119,38 @@ def race_time_s(vma: float, distance_km: float) -> int:
     return round(distance_km / (vma * _race_fraction(distance_km)) * 3600)
 
 
-def estimate_on(sessions: list[tuple[date, float]], day: date, distance_km: float) -> tuple[int, int] | None:
-    """`(seconds, sessions used)` as of `day`, or None without a key session
-    in the window."""
-    start = day - timedelta(days=WINDOW_DAYS)
-    recent = [v for d, v in sessions if start < d <= day][-MAX_SESSIONS:]
-    if not recent:
+def race_vma(distance_km: float, time_s: int) -> float | None:
+    """VMA (km/h) a race result points to."""
+    if distance_km <= 0 or time_s <= 0:
         return None
-    return race_time_s(sum(recent) / len(recent), distance_km), len(recent)
+    vma = distance_km / (time_s / 3600) / _race_fraction(distance_km)
+    return vma if 8 <= vma <= 26 else None
+
+
+def anchor_on(races: list[tuple[date, float]], day: date) -> tuple[date, float] | None:
+    """The last race result of the window before `day`: `(date, vma)`."""
+    start = day - timedelta(days=WINDOW_DAYS)
+    return max((r for r in races if start < r[0] <= day), key=lambda r: r[0], default=None)
+
+
+def estimate_on(
+    sessions: list[tuple[date, float]], day: date, distance_km: float,
+    races: list[tuple[date, float]] | None = None,
+) -> tuple[int, int] | None:
+    """`(seconds, sessions used)` as of `day`, or None without a key session
+    nor a race result in the window. With a race result, only the sessions
+    run after it count beside it."""
+    start = day - timedelta(days=WINDOW_DAYS)
+    anchor = anchor_on(races or [], day)
+    if anchor is not None:
+        start = anchor[0]
+    recent = [v for d, v in sessions if start < d <= day][-MAX_SESSIONS:]
+    total, weight = sum(recent), len(recent)
+    if anchor is not None:
+        total, weight = total + anchor[1] * RACE_WEIGHT, weight + RACE_WEIGHT
+    if not weight:
+        return None
+    return race_time_s(total / weight, distance_km), len(recent)
 
 
 async def race_estimate(today: date) -> dict:
@@ -173,13 +202,23 @@ async def race_estimate(today: date) -> dict:
         if vma is not None:
             sessions.append((date.fromisoformat(r["day"]), vma))
 
-    now = estimate_on(sessions, today, distance_km)
-    before = estimate_on(sessions, today - timedelta(days=7), distance_km)
+    from app.services import tuneup  # imports this module
+    results = [t for t in await tuneup.list_all() if t["result_s"]]
+    races: list[tuple[date, float]] = []
+    for t in results:
+        vma = race_vma(official_distance(t["distance_km"]), t["result_s"])
+        if vma is not None:
+            races.append((date.fromisoformat(t["date"]), vma))
+    anchor = anchor_on(races, today)
+    used = next((t for t in results if anchor and t["date"] == anchor[0].isoformat()), None)
+
+    now = estimate_on(sessions, today, distance_km, races)
+    before = estimate_on(sessions, today - timedelta(days=7), distance_km, races)
     weeks = []
     for w in week_rows:
         if date.fromisoformat(w["start_date"]) > today:
             break
-        at = estimate_on(sessions, min(date.fromisoformat(w["end_date"]), today), distance_km)
+        at = estimate_on(sessions, min(date.fromisoformat(w["end_date"]), today), distance_km, races)
         weeks.append({"week_number": w["number"], "estimate_s": at[0] if at else None})
     return {
         "available": True,
@@ -189,5 +228,8 @@ async def race_estimate(today: date) -> dict:
         "sessions": now[1] if now else 0,
         "previous_s": before[0] if before else None,
         "window_days": WINDOW_DAYS,
+        # The tune-up race the estimate is anchored on, if any.
+        "tuneup": {"date": used["date"], "distance_km": used["distance_km"], "time_s": used["result_s"]}
+        if used else None,
         "weeks": weeks,
     }

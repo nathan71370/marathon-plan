@@ -147,6 +147,21 @@ CREATE TABLE IF NOT EXISTS ai_settings (
 ) STRICT;
 
 -- ──────────────────────────────────────────────────────────────
+-- tuneup_races : a shorter race run during the plan
+-- result_s: the time typed by hand (else the matched run gives it)
+-- before_json: {week: {id, notes}, workouts: [{workout_id, kind, …}]},
+--              what the week held before the race was added
+-- ──────────────────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS tuneup_races (
+  id            INTEGER PRIMARY KEY,
+  workout_id    INTEGER NOT NULL UNIQUE REFERENCES workouts(id) ON DELETE CASCADE,
+  distance_km   REAL NOT NULL,
+  result_s      INTEGER,
+  before_json   TEXT NOT NULL,
+  created_at    TEXT NOT NULL DEFAULT (datetime('now'))
+) STRICT;
+
+-- ──────────────────────────────────────────────────────────────
 -- plan_proposals : what the AI coach suggested for the sessions to come
 -- status: running | ready | failed | applied | discarded | reverted
 -- changes_json: [{workout_id, date, week_number, reason, before, after}]

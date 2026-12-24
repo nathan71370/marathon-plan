@@ -11,6 +11,7 @@
   import RaceEstimateCard from "#lib/components/RaceEstimateCard.svelte";
   import RecalcSheet from "#lib/components/RecalcSheet.svelte";
   import TopBar from "#lib/components/TopBar.svelte";
+  import TuneUps from "#lib/components/TuneUps.svelte";
   import type { RaceEstimate, SyncStatus, Week } from "#lib/types.ts";
 
   $: data = $planStore.data;
@@ -26,6 +27,13 @@
 
   async function loadSyncStatus() {
     try { syncStatus = await api.getSyncStatus(); } catch { /* the hint is optional */ }
+  }
+
+  // A tune-up race rewrites its week and moves the estimate.
+  function onTuneUpChanged() {
+    planStore.load({ force: true });
+    loadEstimate();
+    loadSyncStatus();
   }
 
   onMount(() => {
@@ -120,6 +128,8 @@
         <button type="button" class="btn btn-quiet btn-sm" on:click={() => (recalcOpen = true)}>{$t.plan.review}</button>
       </div>
     {/if}
+
+    <TuneUps raceDate={data.plan.race_date} raceKm={raceGoal(data)?.distanceKm ?? null} on:changed={onTuneUpChanged} />
 
     <section>
       <div class="section-head">

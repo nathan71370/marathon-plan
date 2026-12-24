@@ -7,7 +7,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from app.engine.generator import PlanError, PlanRequest, generate
-from app.services import plan_creation
+from app.services import plan_creation, tuneup
 from fastapi.responses import JSONResponse
 from app.settings import settings
 from app.models.api import FullPlanResponse, TodayResponse, WeekWithWorkouts
@@ -80,6 +80,55 @@ async def create_plan(body: CreatePlanBody) -> dict:
     if result is None:
         raise HTTPException(409, detail={"error": {"code": "plan_exists"}})
     return result
+
+
+class TuneUpBody(BaseModel):
+    date: date
+    distance_km: float = Field(ge=3, le=50)
+    lang: Literal["fr", "en"] = "fr"
+
+
+class TuneUpResultBody(BaseModel):
+    time_s: int | None = Field(default=None, gt=300, le=36000)
+
+
+def _tuneup_error(e: tuneup.TuneUpError) -> HTTPException:
+    return HTTPException(e.status, detail={"error": {"code": e.code}})
+
+
+@router.get("/tune-ups")
+async def list_tune_ups() -> list[dict]:
+    """The shorter races run during the plan, with their results."""
+    return await tuneup.list_all()
+
+
+@router.post("/tune-ups", status_code=201)
+async def add_tune_up(body: TuneUpBody) -> dict:
+    """Turn a day into a race and lighten the days around it."""
+    try:
+        return await tuneup.add(body.date, body.distance_km, body.lang, today_local())
+    except tuneup.TuneUpError as e:
+        raise _tuneup_error(e) from e
+
+
+@router.put("/tune-ups/{tuneup_id}/result")
+async def set_tune_up_result(tuneup_id: int, body: TuneUpResultBody) -> dict:
+    """The time run, typed by hand; `null` clears it."""
+    try:
+        await tuneup.set_result(tuneup_id, body.time_s, today_local())
+    except tuneup.TuneUpError as e:
+        raise _tuneup_error(e) from e
+    return {"ok": True}
+
+
+@router.delete("/tune-ups/{tuneup_id}")
+async def remove_tune_up(tuneup_id: int) -> dict:
+    """Take the race out: the week goes back to what it was."""
+    try:
+        await tuneup.remove(tuneup_id)
+    except tuneup.TuneUpError as e:
+        raise _tuneup_error(e) from e
+    return {"ok": True}
 
 
 @router.get("")

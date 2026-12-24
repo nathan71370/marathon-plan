@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import Literal, Union, Annotated
 from pydantic import BaseModel, Field, model_validator
 
-Kind = Literal["easy", "intervals", "tempo", "long_run", "race_specific", "footing_souple", "race"]
+Kind = Literal["easy", "intervals", "tempo", "long_run", "race_specific", "footing_souple", "race", "tuneup_race"]
 StepType = Literal["warmup", "active", "recovery", "cooldown"]
 Zone = Literal["Z1", "Z2", "Z3", "Z4", "Z5"]
 

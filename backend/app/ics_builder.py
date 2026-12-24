@@ -15,6 +15,7 @@ KIND_LABELS = {
     "race_specific": "Spécifique marathon",
     "footing_souple": "Footing souple",
     "race": "Marathon",
+    "tuneup_race": "Course de préparation",
 }
 
 

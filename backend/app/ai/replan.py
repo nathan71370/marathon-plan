@@ -291,6 +291,8 @@ async def load_context() -> dict | None:
         fixed = None
         if w["kind"] == "race":
             fixed = "race day"
+        elif w["kind"] == "tuneup_race":
+            fixed = "tune-up race"
         elif w["status"] != "planned" or w["id"] in run_by_workout:
             fixed = f"already {w['status']}"
         if fixed:

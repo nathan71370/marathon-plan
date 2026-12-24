@@ -156,7 +156,25 @@ export type RaceEstimate =
       previous_s: number | null;
       window_days: number;
       weeks: { week_number: number; estimate_s: number | null }[];
+      /** The tune-up race result the estimate is anchored on, if any. */
+      tuneup?: { date: string; distance_km: number; time_s: number } | null;
     };
+
+/** A shorter race run during the plan. */
+export type TuneUp = {
+  id: number;
+  workout_id: number;
+  date: string;
+  week_number: number;
+  distance_km: number;
+  /** What the runner's VMA allows over the distance. */
+  target_pace: string | null;
+  target_s: number | null;
+  result_s: number | null;
+  /** Typed by hand, or read from the matched run. */
+  result_source: "manual" | "run" | null;
+  removable: boolean;
+};
 
 export type VerdictLabel = "propre" | "à surveiller" | "notable";
 

@@ -4,7 +4,7 @@ import type {
   GarminAuthState, GarminAuthStateResponse, SyncStatus, PushedWorkoutResp,
   HealthResponse,
   Activity, PullSummary,
-  MorningRecapConfig, WeeklyStat, StatsTrends, PhaseLoad, RaceEstimate,
+  MorningRecapConfig, WeeklyStat, StatsTrends, PhaseLoad, RaceEstimate, TuneUp,
   Physiology, PushTestResponse, RebucketSummary,
   ReconcileSummary, AiSettings, AiSettingsUpdate, Proposal,
   PlanRequest, PlanDefaults, PlanDraft, PlanCreated,
@@ -171,6 +171,14 @@ export const api = {
   // ── Phase 5 · Stats ─────────────────────────────────────────────────
   getStatsWeekly: (weeks = 8) =>
     req<WeeklyStat[]>(`/stats/weekly?weeks=${weeks}`),
+  listTuneUps: () =>
+    req<TuneUp[]>("/plan/tune-ups"),
+  addTuneUp: (body: { date: string; distance_km: number; lang: string }) =>
+    req<{ id: number; changed: number }>("/plan/tune-ups", { method: "POST", body: JSON.stringify(body) }),
+  setTuneUpResult: (id: number, time_s: number | null) =>
+    req<{ ok: boolean }>(`/plan/tune-ups/${id}/result`, { method: "PUT", body: JSON.stringify({ time_s }) }),
+  removeTuneUp: (id: number) =>
+    req<{ ok: boolean }>(`/plan/tune-ups/${id}`, { method: "DELETE" }),
   getRaceEstimate: () =>
     req<RaceEstimate>("/stats/race-estimate"),
   getStatsTrends: () =>

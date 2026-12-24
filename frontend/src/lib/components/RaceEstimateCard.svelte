@@ -1,7 +1,8 @@
 <!-- The race time the recent key sessions point to, against the goal, and how
      it moved week after week. -->
 <script lang="ts">
-  import { t } from "#lib/i18n/index.ts";
+  import { fmt, t } from "#lib/i18n/index.ts";
+  import { isHalf } from "#lib/tuneup.ts";
   import { gapParts, series, side } from "#lib/estimate.ts";
   import { clock } from "#lib/splits.ts";
   import type { RaceEstimate } from "#lib/types.ts";
@@ -50,6 +51,15 @@
         <span>{$t.common.week(estimate.weeks.findLast((w) => w.estimate_s != null)?.week_number ?? 1)} · {clock(values[values.length - 1])}</span>
       </div>
     {/if}
-    <p class="hint">{$t.estimate.basis(estimate.sessions, weeksOfWindow)}</p>
+    {#if estimate.tuneup}
+      <p class="hint">
+        {$t.estimate.basisRace(
+          isHalf(estimate.tuneup.distance_km) ? $t.estimate.half : $fmt.km(estimate.tuneup.distance_km).replace(/[.,]0 /, " "),
+          $fmt.date(estimate.tuneup.date, "long"), clock(estimate.tuneup.time_s), estimate.sessions,
+        )}
+      </p>
+    {:else}
+      <p class="hint">{$t.estimate.basis(estimate.sessions, weeksOfWindow)}</p>
+    {/if}
   {/if}
 </section>

@@ -298,5 +298,16 @@ details.advanced[open] > summary { margin-bottom: 12px; }
   .band[data-step='5'] .band-row b { font-size: 12pt; }
 }
 
+/* ---- tune-up races ---- */
+.tuneup-row { cursor: default; }
+.tuneup-row .row-main > * { white-space: normal; overflow: visible; }
+.tuneup-row { flex-wrap: wrap; }
+.tuneup-row .row-main { flex-basis: 150px; }
+.tuneup-row .row-title { text-decoration: none; color: inherit; }
+.tuneup-row .row-title:hover { text-decoration: underline; }
+.tuneup-icon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--sunk); }
+.tuneup-result { border: 0; cursor: pointer; font-size: 14px; padding: 4px 11px; }
+.tuneup-row .back { width: 34px; height: 34px; cursor: pointer; color: inherit; }
+
 /* ---- estimated race time ---- */
 .estimate-lines { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }

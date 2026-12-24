@@ -25,6 +25,7 @@ A self-hosted training app for runners with a Garmin watch: it builds the plan f
 - **Every run reviewed**: runs are pulled from Garmin every 15 minutes and matched with the plan. Pace against the target, time in heart-rate zones, cardiac drift, cadence, and a verdict from plain rules.
 - **Race-day split times**: for the goal of the race, the time at every kilometre or every 5 km, shown full screen or printed as a wristband to cut out. Add a fuelling rhythm ("every 40 min" or "every 7 km") and the points show on the table, the board and the wristband.
 - **Estimated race time**: on the plan screen, the time your recent threshold and race-pace sessions point to (pace held against heart rate), next to the goal, and how it moves week after week.
+- **Tune-up races**: add a 10 km or a half on a day of the plan. The days around it get lighter (nothing hard before, a short jog the day before, rest or recovery after), and the time you run, typed or read from the matched run, re-anchors the estimated race time.
 - **Recalculated by an AI coach**: with your own API key, the coach reads the sessions you really ran and proposes changes to the sessions to come. Nothing changes until you review and apply the proposal, and an applied proposal can be undone.
 - **Installable**: a web app you add to the home screen, with a morning notification of the day's session. French and English, light and dark, built with [Inkrr](https://github.com/nathan71370/inkrr).
 
