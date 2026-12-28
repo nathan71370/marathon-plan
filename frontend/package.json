@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^4.0.2",
-    "@sveltejs/kit": "^3.6.0",
+    "@sveltejs/kit": "^3.7.0",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tailwindcss/vite": "^4.3.5",
     "svelte": "^5.63.0",
@@ -25,7 +25,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@azrodorza/inkrr": "^0.5.0",
-    "@lucide/svelte": "^1.94.0"
+    "@azrodorza/inkrr": "^0.6.1",
+    "@lucide/svelte": "^1.96.0"
   }
 }
