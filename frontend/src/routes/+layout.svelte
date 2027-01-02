@@ -5,6 +5,7 @@
   import { page } from "$app/state";
   import { Activity, CalendarRange, Settings, Sunrise } from "@lucide/svelte";
   import { t } from "#lib/i18n/index.ts";
+  import { loadHome } from "#lib/stores/home.ts";
   import { toast } from "#lib/stores/toast.ts";
   import BilanDetail from "#lib/components/BilanDetail.svelte";
   import Sheet from "#lib/components/Sheet.svelte";
@@ -16,6 +17,10 @@
   // The login screen is a one-screen page: no menu.
   const solo = $derived(path === "/admin");
   const detail = $derived(page.state.detail);
+  // The home button's address, asked once the signed-in screens are reached.
+  $effect(() => {
+    if (!solo) loadHome();
+  });
 
   const tabs = $derived([
     { href: "/today", label: $t.nav.today, icon: Sunrise, match: ["/today"] },

@@ -10,6 +10,7 @@ from app.logging_conf import configure_logging, log
 from app.routers import activities as activities_router
 from app.routers import admin as admin_router
 from app.routers import ai as ai_router
+from app.routers import config as config_router
 from app.routers import garmin as garmin_router
 from app.routers import health
 from app.routers import ics as ics_router
@@ -85,6 +86,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
     app.include_router(health.router)
+    app.include_router(config_router.router)
     app.include_router(admin_router.router)
     app.include_router(plan_router.router)
     app.include_router(workouts_router.router)

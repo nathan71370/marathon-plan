@@ -63,6 +63,7 @@ export const api = {
   adminLogin: (token: string) => req<{ ok: boolean }>("/admin/login",
     { method: "POST", body: JSON.stringify({ token }) }),
   health: () => req<HealthResponse>("/health"),
+  config: () => req<{ home_url: string | null }>("/config"),
   getPlan: () => req<FullPlan>("/plan"),
   getToday: () => req<TodayData>("/plan/today"),
   getWorkout: (id: number) => req<Workout>(`/workouts/${id}`),

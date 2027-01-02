@@ -17,6 +17,7 @@ services:
       MARATHON_ENCRYPTION_KEY: "${MARATHON_ENCRYPTION_KEY:-}"
       MARATHON_ICS_TOKEN: "${MARATHON_ICS_TOKEN:-}"
       MARATHON_VAPID_SUBJECT: "${MARATHON_VAPID_SUBJECT:-mailto:admin@example.com}"
+      HOME_URL: "${HOME_URL:-}"
       MARATHON_TZ: "${TZ:-Europe/Paris}"
       TZ: "${TZ:-Europe/Paris}"
     volumes:

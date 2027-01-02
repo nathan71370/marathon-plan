@@ -1,4 +1,5 @@
 # backend/app/settings.py
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pathlib import Path
 
@@ -21,6 +22,17 @@ class Settings(BaseSettings):
     scheduler_enabled: bool = True
     # The built frontend (index.html, _app/…), served by the API itself.
     static_dir: Path = Path("/app/static")
+    # Where the home button of the header leads (a start page listing one's apps), read from
+    # HOME_URL, without the prefix. Empty = no button.
+    home_url: str = Field(default="", validation_alias="HOME_URL")
+
+    @field_validator("home_url")
+    @classmethod
+    def _http_address(cls, v: str) -> str:
+        v = v.strip()
+        if v and not v.startswith(("http://", "https://")):
+            raise ValueError(f"HOME_URL={v} is not an http(s) address")
+        return v
 
     @property
     def auth_enabled(self) -> bool:

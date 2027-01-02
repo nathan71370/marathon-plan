@@ -68,6 +68,7 @@ All the data lives in the `/data` volume (the database, the Garmin session, the 
 | `MARATHON_ICS_TOKEN` | token of the calendar feed address | created on first start, kept in `/data` |
 | `MARATHON_VAPID_SUBJECT` | contact given to the push services for notifications (`mailto:` or `https:` address) | `mailto:admin@example.com` |
 | `TZ` | the runner's time zone: decides which day a run belongs to | `Europe/Paris` |
+| `HOME_URL` | http(s) address of a start page: adds a home button to the header that leads there | empty: no button |
 | `MARATHON_PORT` | port published by `compose.yaml` | `8000` |
 | `MARATHON_HOST` | host name served by `compose.traefik.yaml` | required there |
 

@@ -22,6 +22,8 @@ services:
       # Contact given to the push services for notifications (mailto: or https: address).
       MARATHON_VAPID_SUBJECT: "${MARATHON_VAPID_SUBJECT:-mailto:admin@example.com}"
       # The runner's time zone: decides which day a run belongs to.
+      # Address of a start page (e.g. https://start.example.com): adds a home button to the header. Empty: no button.
+      HOME_URL: "${HOME_URL:-}"
       MARATHON_TZ: "${TZ:-Europe/Paris}"
       TZ: "${TZ:-Europe/Paris}"
     volumes:

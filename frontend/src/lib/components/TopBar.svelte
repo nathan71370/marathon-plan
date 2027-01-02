@@ -1,5 +1,5 @@
 <!-- Page header: title, anything the page adds (pill, countdown), then Inkrr's
-     two round buttons, language first. -->
+     round buttons (home link if any, language, theme). -->
 <script lang="ts">
   import { ChevronLeft } from "@lucide/svelte";
   import { t } from "#lib/i18n/index.ts";
@@ -23,5 +23,5 @@
   {/if}
   <h1>{title}</h1>
   <slot />
-  <TopTools />
+  <TopTools home />
 </header>
